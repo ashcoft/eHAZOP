@@ -17,6 +17,7 @@ jobs:
     permissions:
       contents: read
       checks: write
+      id-token: write
 
     services:
       postgres:
@@ -89,13 +90,13 @@ jobs:
         continue-on-error: true
 
       - name: Upload coverage to Codecov
-        uses: codecov/codecov-action@0f8570b1a125f4937846a11fcfa3bcd548bd8c97
+        uses: codecov/codecov-action@303a32d7a59b442fa8d48b6a1cc6825c09c847a5 # v7
         with:
-          file: ./ehazop_backend/coverage.xml
+          use_oidc: true
+          files: ./ehazop_backend/coverage.xml
           flags: backend
           name: backend-coverage
-        env:
-          CODECOV_TOKEN: ${{ secrets.CODECOV_TOKEN }}
+          fail_ci_if_error: false
         continue-on-error: true
 
       - name: Upload coverage reports
