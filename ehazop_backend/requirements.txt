@@ -33,6 +33,9 @@ aiofiles>=24.1.0
 pytest>=8.3.0
 pytest-asyncio>=0.25.0
 pytest-cov>=6.0.0
+# tests/conftest.py builds the ASGI client with httpx.ASGITransport; httpx2
+# arrives transitively under a different module name and cannot replace it.
+httpx>=0.29.0
 
 # Development
 ruff>=0.9.0
