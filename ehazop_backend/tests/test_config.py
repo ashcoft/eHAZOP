@@ -137,8 +137,11 @@ class TestSettingsValidation:
 class TestSettingsSecrets:
     """Tests for secrets handling."""
 
-    def test_settings_secret_key_default(self):
+    def test_settings_secret_key_default(self, monkeypatch):
         """SECRET_KEY should have a default but warn to change it."""
+        # pydantic-settings reads the environment first, and the CI job exports
+        # SECRET_KEY for the app under test, so drop it to observe the default.
+        monkeypatch.delenv("SECRET_KEY", raising=False)
         settings = Settings()
         assert settings.SECRET_KEY != ""
         assert settings.SECRET_KEY == "change-me-in-production"
