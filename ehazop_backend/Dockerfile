@@ -1,6 +1,6 @@
 # EHAZOP Backend Dockerfile
 
-FROM python:3.15-slim
+FROM python:3.16-rc-alpine3.24
 
 # Set environment variables
 ENV PYTHONDONTWRITEBYTECODE=1
